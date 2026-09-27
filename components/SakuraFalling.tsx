@@ -4,21 +4,16 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 const pinkColors = ['#ff9bb3', '#ffb1c3', '#ffc0d1', '#ff8ca8', '#ffb7c5', '#ffd3df']
-const blackColors = ['#111111', '#1b1b1b', '#242424', '#000000', '#2a2a2a', '#0d0d0d']
-
-type SakuraTheme = 'mixed' | 'pink' | 'black'
+type SakuraTheme = 'pink'
 
 export default function SakuraFalling() {
   const pathname = usePathname()
-  const [theme, setTheme] = useState<SakuraTheme>('mixed')
+  const [theme, setTheme] = useState<SakuraTheme>('pink')
 
   useEffect(() => {
     const handleThemeChange = (event: Event) => {
       const customEvent = event as CustomEvent<{ mode?: SakuraTheme }>
-      const nextMode = customEvent.detail?.mode ?? 'mixed'
-      if (nextMode === 'mixed' || nextMode === 'pink' || nextMode === 'black') {
-        setTheme(nextMode)
-      }
+      if (customEvent.detail?.mode === 'pink') setTheme('pink')
     }
 
     window.addEventListener('kagenoir-sakura-theme', handleThemeChange)
@@ -26,12 +21,7 @@ export default function SakuraFalling() {
   }, [])
 
   useEffect(() => {
-    if (pathname === '/') {
-      setTheme('mixed')
-      return
-    }
-
-    setTheme((current) => current)
+    if (pathname === '/') setTheme('pink')
   }, [pathname])
 
   useEffect(() => {
@@ -44,11 +34,7 @@ export default function SakuraFalling() {
     document.body.appendChild(layer)
 
     const getColor = () => {
-      if (theme === 'pink') return pinkColors[Math.floor(Math.random() * pinkColors.length)]
-      if (theme === 'black') return blackColors[Math.floor(Math.random() * blackColors.length)]
-      return Math.random() < 0.5
-        ? pinkColors[Math.floor(Math.random() * pinkColors.length)]
-        : blackColors[Math.floor(Math.random() * blackColors.length)]
+      return pinkColors[Math.floor(Math.random() * pinkColors.length)]
     }
 
     const createPetal = (options?: { x?: number; y?: number; burst?: boolean }) => {

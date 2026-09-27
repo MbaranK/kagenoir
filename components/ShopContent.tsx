@@ -29,8 +29,7 @@ export default function ShopContent({ initialIlanlar }: { initialIlanlar: ShopIt
   const [selectedIlan, setSelectedIlan] = useState<ShopItem | null>(null)
 
   useEffect(() => {
-    const mode = selectedCategory === 'Woman' ? 'pink' : selectedCategory === 'Male' ? 'black' : 'mixed'
-    window.dispatchEvent(new CustomEvent('kagenoir-sakura-theme', { detail: { mode } }))
+    window.dispatchEvent(new CustomEvent('kagenoir-sakura-theme', { detail: { mode: 'pink' } }))
   }, [selectedCategory])
 
   const filteredIlanlar =

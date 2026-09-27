@@ -148,6 +148,30 @@ select {
   z-index: 1;
 }
 
+.landing-video,
+.landing-video-overlay {
+  position: fixed !important;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.landing-video {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.landing-video-overlay {
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(8, 7, 7, 0.62), rgba(8, 7, 7, 0.78));
+}
+
+footer {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
 .language-switcher {
   position: fixed;
   top: 1rem;

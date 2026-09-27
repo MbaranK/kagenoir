@@ -66,8 +66,8 @@ export default function AnaSayfa() {
   const isTurkish = language === 'tr'
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-stone-950 via-stone-900 to-stone-950">
-      <div className="grid min-h-screen grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-3 lg:gap-0 lg:px-6 lg:py-8">
+    <div className="landing-page relative min-h-screen overflow-hidden bg-transparent">
+      <div className="relative z-10 grid min-h-screen grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-3 lg:gap-0 lg:px-6 lg:py-8">
         <aside className="flex items-center justify-center lg:px-6 lg:py-8">
           <div className="w-full max-w-sm rounded-[28px] border border-stone-700/60 bg-stone-900/40 p-5 shadow-2xl backdrop-blur-md sm:max-w-md lg:max-w-full lg:p-8">
             <p className="text-[10px] font-light uppercase tracking-[0.4em] text-stone-400 sm:text-[11px]">Follow us</p>
