@@ -89,6 +89,12 @@ export default function GirisPage() {
               Üye ol
             </Link>
           </p>
+          <Link
+            href="/shop"
+            className="mt-3 flex w-full items-center justify-center rounded-full border border-stone-300 py-3 text-sm font-medium text-stone-700 transition hover:border-stone-700"
+          >
+            Misafir olarak devam et
+          </Link>
         </div>
       </div>
     </div>

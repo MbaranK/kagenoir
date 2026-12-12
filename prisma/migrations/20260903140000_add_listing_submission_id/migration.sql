@@ -1,4 +1,4 @@
 ALTER TABLE "Ilan"
-ADD COLUMN "submissionId" TEXT;
+ADD COLUMN IF NOT EXISTS "submissionId" TEXT;
 
-CREATE UNIQUE INDEX "Ilan_submissionId_key" ON "Ilan"("submissionId");
+CREATE UNIQUE INDEX IF NOT EXISTS "Ilan_submissionId_key" ON "Ilan"("submissionId");

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import Link from 'next/link'
 import { useLanguage } from '@/components/LanguageProvider'
 
 interface ProductModalProps {
@@ -148,6 +149,12 @@ export default function ProductModal({ ilan, onClose }: ProductModalProps) {
             </div>
 
             <div className="mt-6">
+              <Link
+                href={`/siparis/${ilan.id}`}
+                className="mb-4 flex w-full items-center justify-center rounded-full bg-stone-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-stone-700"
+              >
+                {isTurkish ? 'Misafir olarak sipariş ver' : 'Continue as guest'}
+              </Link>
               <div className="flex items-center gap-2 overflow-x-auto pb-1">
                 {resimler.map((url, i) => (
                   <button

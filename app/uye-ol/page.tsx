@@ -35,6 +35,12 @@ export default function UyeOlPage() {
               Gmail ile üye ol
             </button>
           </form>
+          <Link
+            href="/shop"
+            className="mt-4 flex w-full items-center justify-center rounded-full border border-stone-300 py-3 text-sm font-medium text-stone-700 transition hover:border-stone-700"
+          >
+            Misafir olarak devam et
+          </Link>
 
           <div className="mb-5 flex items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-stone-400">
             <span className="h-px flex-1 bg-stone-300" />
