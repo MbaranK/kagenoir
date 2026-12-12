@@ -31,33 +31,33 @@ export default function IletisimButonu({ ilanBaslik, ilanId }: Props) {
   }
 
   return (
-    <div className="mt-6 sm:mt-8 rounded-xl border border-stone-700/60 overflow-hidden bg-stone-800/40 backdrop-blur-sm">
-      <div className="bg-stone-800/60 border-b border-stone-700/60 px-4 sm:px-5 py-3 sm:py-4">
-        <p className="text-sm font-light text-stone-200">Interested in this piece?</p>
-        <p className="text-[11px] sm:text-xs text-stone-400 mt-1 font-light">Leave a message and we'll get back to you.</p>
+    <div className="mt-6 sm:mt-8 rounded-xl border border-stone-300 overflow-hidden bg-white/70 backdrop-blur-sm">
+      <div className="bg-white/70 border-b border-stone-300 px-4 sm:px-5 py-3 sm:py-4">
+        <p className="text-sm font-light text-stone-800">Interested in this piece?</p>
+        <p className="text-[11px] sm:text-xs text-stone-500 mt-1 font-light">Leave a message and we&apos;ll get back to you.</p>
       </div>
 
       {durum === 'ok' ? (
-        <div className="px-4 sm:px-5 py-6 bg-stone-800/30 flex flex-col items-center gap-2 text-center">
-          <CheckCircle className="w-8 h-8 text-stone-300" />
-          <p className="font-light text-stone-200">Message sent!</p>
-          <p className="text-xs text-stone-500">We'll be in touch soon.</p>
+        <div className="px-4 sm:px-5 py-6 bg-white/50 flex flex-col items-center gap-2 text-center">
+          <CheckCircle className="w-8 h-8 text-stone-600" />
+          <p className="font-light text-stone-800">Message sent!</p>
+          <p className="text-xs text-stone-500">We&apos;ll be in touch soon.</p>
         </div>
       ) : (
-        <form onSubmit={gonder} className="px-4 sm:px-5 py-4 sm:py-5 bg-stone-800/20 space-y-3">
+        <form onSubmit={gonder} className="px-4 sm:px-5 py-4 sm:py-5 bg-white/40 space-y-3">
           <input
             type="text"
             placeholder="Your name (optional)"
             value={ad}
             onChange={e => setAd(e.target.value)}
-            className="w-full border border-stone-700 bg-stone-800/40 rounded-lg px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-stone-600 focus:ring-2 focus:ring-stone-700/50 font-light backdrop-blur-sm"
+            className="w-full border border-stone-300 bg-white/80 rounded-lg px-3.5 py-2.5 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-300/70 font-light backdrop-blur-sm"
           />
           <input
             type="tel"
             placeholder="Your phone (optional)"
             value={telefon}
             onChange={e => setTelefon(e.target.value)}
-            className="w-full border border-stone-700 bg-stone-800/40 rounded-lg px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-stone-600 focus:ring-2 focus:ring-stone-700/50 font-light backdrop-blur-sm"
+            className="w-full border border-stone-300 bg-white/80 rounded-lg px-3.5 py-2.5 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-300/70 font-light backdrop-blur-sm"
           />
           <textarea
             placeholder="Your message..."
@@ -65,7 +65,7 @@ export default function IletisimButonu({ ilanBaslik, ilanId }: Props) {
             onChange={e => setMesaj(e.target.value)}
             rows={4}
             required
-            className="w-full border border-stone-700 bg-stone-800/40 rounded-lg px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-stone-600 focus:ring-2 focus:ring-stone-700/50 resize-none font-light backdrop-blur-sm"
+            className="w-full border border-stone-300 bg-white/80 rounded-lg px-3.5 py-2.5 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-stone-500 focus:ring-2 focus:ring-stone-300/70 resize-none font-light backdrop-blur-sm"
           />
           {durum === 'error' && (
             <p className="text-xs text-rose-400 font-light">Error sending message, please try again.</p>
@@ -73,7 +73,7 @@ export default function IletisimButonu({ ilanBaslik, ilanId }: Props) {
           <button
             type="submit"
             disabled={durum === 'loading' || !mesaj.trim()}
-            className="w-full flex items-center justify-center gap-2 bg-stone-700 hover:bg-stone-600 disabled:opacity-50 text-stone-100 font-light py-2.5 rounded-lg transition-colors text-sm active:scale-[0.99]"
+            className="w-full flex items-center justify-center gap-2 bg-stone-700 hover:bg-stone-800 disabled:opacity-50 text-white font-light py-2.5 rounded-lg transition-colors text-sm active:scale-[0.99]"
           >
             {durum === 'loading' ? (
               <Loader2 className="w-4 h-4 animate-spin" />

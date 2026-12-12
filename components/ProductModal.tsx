@@ -26,8 +26,8 @@ export default function ProductModal({ ilan, onClose }: ProductModalProps) {
   const isTurkish = language === 'tr'
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const resimler: string[] = JSON.parse(ilan.resimler)
-  const dimensions = typeof (ilan as any).olculer === 'string' ? (ilan as any).olculer : 'Standard fit'
-  const material = typeof (ilan as any).malzeme === 'string' ? (ilan as any).malzeme : 'Premium finish'
+  const dimensions = typeof ilan.olculer === 'string' ? ilan.olculer : 'Standard fit'
+  const material = typeof ilan.malzeme === 'string' ? ilan.malzeme : 'Premium finish'
 
   const handlePrevImage = () => {
     setCurrentImageIndex((prev) => (prev - 1 + resimler.length) % resimler.length)
@@ -60,29 +60,33 @@ export default function ProductModal({ ilan, onClose }: ProductModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-stone-900/40 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-h-[82vh] max-w-5xl overflow-hidden rounded-t-[24px] border border-stone-700/60 bg-stone-900/95 shadow-2xl sm:max-h-[92vh] sm:rounded-2xl"
+        className="relative w-full max-h-[82vh] max-w-5xl overflow-hidden rounded-t-[24px] border border-stone-300 bg-[#f7f5ef] shadow-2xl sm:max-h-[92vh] sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-stone-800/80 text-stone-200 transition-colors hover:bg-stone-700"
+          className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-700 shadow-sm transition-colors hover:bg-stone-100"
           aria-label={isTurkish ? 'Pencereyi kapat' : 'Close popup'}
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="grid max-h-[82vh] grid-cols-1 overflow-hidden md:max-h-[92vh] md:grid-cols-[1.1fr_0.9fr]">
-          <div className="relative h-[40vh] min-h-[260px] bg-stone-950 sm:h-[42vh] md:aspect-[4/5] md:h-auto">
+          <div className="relative h-[40vh] min-h-[260px] bg-stone-100 sm:h-[42vh] md:aspect-[4/5] md:h-auto">
             <Image
               src={resimler[currentImageIndex]}
               alt={ilan.baslik}
               fill
               className="object-cover"
-              unoptimized={resimler[currentImageIndex].startsWith('/uploads/')}
+              quality={95}
+              unoptimized={
+                resimler[currentImageIndex].startsWith('/uploads/') ||
+                resimler[currentImageIndex].includes('res.cloudinary.com')
+              }
               sizes="(max-width: 768px) 100vw, 700px"
               priority
             />
@@ -91,7 +95,7 @@ export default function ProductModal({ ilan, onClose }: ProductModalProps) {
               <>
                 <button
                   onClick={handlePrevImage}
-                  className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-stone-900/70 text-stone-100 transition-colors hover:bg-stone-800"
+                  className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-stone-700 shadow-sm transition-colors hover:bg-stone-100"
                   aria-label={isTurkish ? 'Önceki görsel' : 'Previous image'}
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -99,7 +103,7 @@ export default function ProductModal({ ilan, onClose }: ProductModalProps) {
 
                 <button
                   onClick={handleNextImage}
-                  className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-stone-900/70 text-stone-100 transition-colors hover:bg-stone-800"
+                  className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-stone-700 shadow-sm transition-colors hover:bg-stone-100"
                   aria-label={isTurkish ? 'Sonraki görsel' : 'Next image'}
                 >
                   <ChevronRight className="h-5 w-5" />
@@ -108,37 +112,37 @@ export default function ProductModal({ ilan, onClose }: ProductModalProps) {
             )}
 
             {resimler.length > 1 && (
-              <div className="absolute bottom-3 left-3 rounded-full bg-stone-900/70 px-2.5 py-1 text-[10px] text-stone-200">
+              <div className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] text-stone-700 shadow-sm">
                 {currentImageIndex + 1}/{resimler.length}
               </div>
             )}
           </div>
 
-          <div className="flex max-h-[42vh] flex-col justify-between overflow-y-auto bg-stone-900/90 p-4 sm:max-h-none sm:p-6">
+          <div className="flex max-h-[42vh] flex-col justify-between overflow-y-auto bg-[#f7f5ef] p-4 sm:max-h-none sm:p-6">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-stone-400">{isTurkish ? ({ Male: 'Erkek', Woman: 'Kadın', 'Sakura Collection': 'Sakura Koleksiyonu', 'Shuriken Collection': 'Shuriken Koleksiyonu' }[ilan.kategori] ?? ilan.kategori) : ilan.kategori}</p>
-              <h2 className="mt-2 text-2xl font-light text-stone-100 sm:text-3xl">{ilan.baslik}</h2>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-stone-500">{isTurkish ? ({ Male: 'Erkek', Woman: 'Kadın', 'Sakura Collection': 'Sakura Koleksiyonu', 'Shuriken Collection': 'Shuriken Koleksiyonu' }[ilan.kategori] ?? ilan.kategori) : ilan.kategori}</p>
+              <h2 className="mt-2 text-2xl font-light text-stone-900 sm:text-3xl">{ilan.baslik}</h2>
 
-              <div className="mt-4 text-2xl font-light text-stone-200 sm:text-3xl">
+              <div className="mt-4 text-2xl font-light text-stone-700 sm:text-3xl">
                 {ilan.fiyat.toLocaleString('tr-TR')} ₺
               </div>
 
-              <div className="mt-6 space-y-3 border-t border-stone-700/60 pt-5">
-                <div className="rounded-xl border border-stone-700/50 bg-stone-800/30 p-3">
+              <div className="mt-6 space-y-3 border-t border-stone-300 pt-5">
+                <div className="rounded-xl border border-stone-300 bg-white/70 p-3">
                   <p className="text-[9px] uppercase tracking-[0.18em] text-stone-500">{isTurkish ? 'Ölçüler' : 'Dimensions'}</p>
-                  <p className="mt-1 text-sm text-stone-200">{dimensions}</p>
+                  <p className="mt-1 text-sm text-stone-700">{dimensions}</p>
                 </div>
 
-                <div className="rounded-xl border border-stone-700/50 bg-stone-800/30 p-3">
+                <div className="rounded-xl border border-stone-300 bg-white/70 p-3">
                   <p className="text-[9px] uppercase tracking-[0.18em] text-stone-500">{isTurkish ? 'Malzeme' : 'Material'}</p>
-                  <p className="mt-1 text-sm text-stone-200">{material}</p>
+                  <p className="mt-1 text-sm text-stone-700">{material}</p>
                 </div>
               </div>
 
               {ilan.aciklama && (
-                <div className="mt-6 border-t border-stone-700/60 pt-5">
+                <div className="mt-6 border-t border-stone-300 pt-5">
                   <p className="text-[9px] uppercase tracking-[0.18em] text-stone-500">{isTurkish ? 'Açıklama' : 'Description'}</p>
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-stone-300">{ilan.aciklama}</p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-stone-700">{ilan.aciklama}</p>
                 </div>
               )}
             </div>
@@ -150,7 +154,7 @@ export default function ProductModal({ ilan, onClose }: ProductModalProps) {
                     key={i}
                     onClick={() => setCurrentImageIndex(i)}
                     className={`relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg border transition-all ${
-                      i === currentImageIndex ? 'border-stone-200' : 'border-stone-700 hover:border-stone-500'
+                      i === currentImageIndex ? 'border-stone-500' : 'border-stone-300 hover:border-stone-500'
                     }`}
                     aria-label={isTurkish ? `${i + 1}. görseli görüntüle` : `View image ${i + 1}`}
                   >

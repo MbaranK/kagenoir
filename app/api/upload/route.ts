@@ -39,7 +39,15 @@ export async function POST(request: NextRequest) {
     const base64 = `data:${file.type};base64,${buffer.toString('base64')}`
     const result = await cloudinary.uploader.upload(base64, {
       folder: 'kagenoir',
-      transformation: [{ width: 1200, height: 900, crop: 'limit', quality: 'auto' }],
+      transformation: [
+        {
+          width: 2400,
+          height: 2400,
+          crop: 'limit',
+          quality: 'auto:best',
+          fetch_format: 'auto',
+        },
+      ],
     })
     return NextResponse.json({ url: result.secure_url })
   } catch (error) {

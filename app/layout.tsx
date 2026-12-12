@@ -18,7 +18,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -31,7 +30,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <LanguageSwitcher />
           <div className="relative z-10 flex min-h-screen flex-col bg-transparent">
             <main className="flex-1">{children}</main>
-            <footer className="relative z-10 mt-8 border-t border-stone-800/60 bg-transparent py-6 text-center text-xs text-stone-300">
+            <footer
+              className="relative z-10 mt-0 border-t border-stone-300 bg-[#f7f5ef] py-6 text-center text-xs text-stone-700"
+              style={{
+                backgroundColor: '#f7f5ef',
+                color: '#44403c',
+                borderTopColor: '#d6d3d1',
+              }}
+            >
               © 2026 Kagenoir Jewelry
             </footer>
           </div>

@@ -167,11 +167,6 @@ select {
   background: linear-gradient(180deg, rgba(8, 7, 7, 0.62), rgba(8, 7, 7, 0.78));
 }
 
-footer {
-  background: transparent !important;
-  backdrop-filter: none !important;
-}
-
 .language-switcher {
   position: fixed;
   top: 1rem;
