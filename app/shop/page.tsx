@@ -22,7 +22,13 @@ export default async function ShopPage() {
 
   return (
     <div className="min-h-screen bg-[#f7f5ef]">
-      <ShopContent initialIlanlar={ilanlar} />
+      <ShopContent
+        initialIlanlar={ilanlar}
+        googleEnabled={Boolean(
+          (process.env.AUTH_GOOGLE_ID || process.env.GOOGLE_CLIENT_ID) &&
+          (process.env.AUTH_GOOGLE_SECRET || process.env.GOOGLE_CLIENT_SECRET)
+        )}
+      />
     </div>
   )
 }

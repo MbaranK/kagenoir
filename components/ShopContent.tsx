@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Heart, Menu, Package, Search, ShoppingBag, SlidersHorizontal, User, X } from 'lucide-react'
+import AccountModal from '@/components/AccountModal'
 import ProductCard from '@/components/ProductCard'
 import ProductModal from '@/components/ProductModal'
 import { PRODUCT_CATEGORIES } from '@/lib/productCategories'
@@ -23,7 +24,13 @@ export type ShopItem = {
   malzeme?: string | null
 }
 
-export default function ShopContent({ initialIlanlar }: { initialIlanlar: ShopItem[] }) {
+export default function ShopContent({
+  initialIlanlar,
+  googleEnabled,
+}: {
+  initialIlanlar: ShopItem[]
+  googleEnabled: boolean
+}) {
   const { language, setLanguage } = useLanguage()
   const isTurkish = language === 'tr'
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -31,6 +38,7 @@ export default function ShopContent({ initialIlanlar }: { initialIlanlar: ShopIt
   const [searchTerm, setSearchTerm] = useState('')
   const [sortBy, setSortBy] = useState('featured')
   const [filterOpen, setFilterOpen] = useState(false)
+  const [accountModal, setAccountModal] = useState<'login' | 'register' | null>(null)
 
   useEffect(() => {
     window.dispatchEvent(new CustomEvent('kagenoir-sakura-theme', { detail: { mode: 'pink' } }))
@@ -87,17 +95,17 @@ export default function ShopContent({ initialIlanlar }: { initialIlanlar: ShopIt
             <button type="button" aria-label={isTurkish ? 'Favoriler' : 'Favorites'} className="p-2">
               <Heart className="h-5 w-5" />
             </button>
-            <Link href="/giris" aria-label={isTurkish ? 'Giriş yap' : 'Sign in'} className="hidden items-center gap-1.5 px-2 py-2 text-xs font-medium sm:flex">
+            <button type="button" onClick={() => setAccountModal('login')} aria-label={isTurkish ? 'Giriş yap' : 'Sign in'} className="flex items-center gap-1.5 px-2 py-2 text-xs font-medium">
               <User className="h-5 w-5" />
-              <span>{isTurkish ? 'Giriş yap' : 'Sign in'}</span>
-            </Link>
-            <Link href="/uye-ol" className="hidden border-l border-stone-300 pl-3 text-xs font-medium text-stone-700 sm:block">
+              <span className="hidden sm:inline">{isTurkish ? 'Giriş yap' : 'Sign in'}</span>
+            </button>
+            <button type="button" onClick={() => setAccountModal('register')} className="hidden border-l border-stone-300 pl-3 text-xs font-medium text-stone-700 sm:block">
               {isTurkish ? 'Üye ol' : 'Join'}
-            </Link>
+            </button>
             <button type="button" aria-label={isTurkish ? 'Sepet' : 'Shopping bag'} className="relative p-2">
               <ShoppingBag className="h-5 w-5" />
             </button>
-            <button type="button" aria-label={isTurkish ? 'Menü' : 'Menu'} className="p-2 lg:hidden">
+            <button type="button" onClick={() => setAccountModal('register')} aria-label={isTurkish ? 'Üye ol' : 'Join'} className="p-2 lg:hidden">
               <Menu className="h-5 w-5" />
             </button>
           </div>
@@ -244,6 +252,13 @@ export default function ShopContent({ initialIlanlar }: { initialIlanlar: ShopIt
         <ProductModal
           ilan={selectedIlan}
           onClose={() => setSelectedIlan(null)}
+        />
+      )}
+      {accountModal && (
+        <AccountModal
+          initialMode={accountModal}
+          onClose={() => setAccountModal(null)}
+          googleEnabled={googleEnabled}
         />
       )}
       </div>
