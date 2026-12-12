@@ -76,7 +76,7 @@ export default function ProductModal({ ilan, onClose }: ProductModalProps) {
         </button>
 
         <div className="grid max-h-[82vh] grid-cols-1 overflow-hidden md:max-h-[92vh] md:grid-cols-[1.1fr_0.9fr]">
-          <div className="relative h-[40vh] min-h-[260px] bg-stone-100 sm:h-[42vh] md:aspect-[4/5] md:h-auto">
+          <div className="relative h-[38vh] min-h-[240px] overflow-hidden rounded-b-[48%] bg-stone-100 md:m-5 md:h-auto md:rounded-[48%] md:aspect-[4/5]">
             <Image
               src={resimler[currentImageIndex]}
               alt={ilan.baslik}

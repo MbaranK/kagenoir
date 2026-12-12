@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Heart } from 'lucide-react'
 import { useLanguage } from '@/components/LanguageProvider'
 
 interface ProductCardProps {
@@ -42,18 +42,18 @@ export default function ProductCard({ ilan, onViewDetails }: ProductCardProps) {
   return (
     <button
       onClick={onViewDetails}
-      className="group w-full text-left transition-transform active:scale-[0.98]"
+      className="group w-full text-left"
       aria-label={`View details for ${ilan.baslik}`}
     >
-      <div className="overflow-hidden rounded-[18px] border border-stone-300 bg-white/80 backdrop-blur-sm transition-all duration-200 hover:border-stone-400 hover:shadow-xl">
-        <div className="relative aspect-square overflow-hidden bg-stone-100 sm:aspect-[4/4.6]">
+      <div className="w-full">
+        <div className="relative aspect-[4/5] overflow-hidden bg-stone-100">
           {currentImage ? (
             <Image
               src={currentImage}
               alt={ilan.baslik}
               fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               quality={90}
               unoptimized={currentImage.startsWith('/uploads/') || currentImage.includes('res.cloudinary.com')}
             />
@@ -94,9 +94,15 @@ export default function ProductCard({ ilan, onViewDetails }: ProductCardProps) {
               </div>
             </>
           )}
+          <span
+            className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border border-white/60 bg-white/85 text-stone-700 shadow-sm"
+            aria-label={language === 'tr' ? 'Favorilere ekle' : 'Add to favorites'}
+          >
+            <Heart className="h-4 w-4" />
+          </span>
         </div>
 
-        <div className="p-2 sm:p-3">
+        <div className="pt-3">
           <p className="mb-1 text-[8px] font-light uppercase tracking-[0.16em] text-stone-500 sm:text-[10px]">
             {categoryLabel}
           </p>

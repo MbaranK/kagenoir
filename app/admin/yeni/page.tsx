@@ -13,15 +13,24 @@ export default function YeniIlanPage() {
   const [error, action, pending] = useActionState(ilanEkle, null)
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8">
-      <Link href="/admin" className="inline-flex items-center gap-1.5 text-sm text-stone-400 hover:text-stone-700 mb-6 transition-colors">
+    <div className="min-h-screen bg-[#f7f5ef] px-4 py-6 sm:py-8">
+    <div className="mx-auto max-w-3xl">
+      <div className="mb-6 flex items-center justify-between">
+        <Link href="/admin" className="inline-flex items-center gap-1.5 text-sm text-stone-600 hover:text-stone-900 transition-colors">
         <ArrowLeft className="w-4 h-4" />
         Geri dön
-      </Link>
+        </Link>
+        <Link href="/" className="font-[var(--font-playfair)] text-xl font-semibold tracking-[0.06em] text-stone-900 sm:text-2xl">
+          Kagenoir
+        </Link>
+      </div>
 
-      <h1 className="text-2xl font-bold text-stone-900 mb-6">Yeni İlan Ekle</h1>
+      <div className="mb-7 text-center">
+        <p className="text-[10px] uppercase tracking-[0.32em] text-stone-500">Kagenoir Koleksiyonu</p>
+        <h1 className="mt-2 font-[var(--font-playfair)] text-3xl font-normal text-stone-900 sm:text-4xl">Yeni Ürün Ekle</h1>
+      </div>
 
-      <form action={action} className="bg-white rounded-2xl border border-stone-100 shadow-sm p-6 space-y-5">
+      <form action={action} className="border-t border-stone-300 py-6 space-y-5">
         <input type="hidden" name="submissionId" value={submissionId} />
         {error && (
           <div className="bg-red-50 border border-red-100 text-red-600 text-sm px-4 py-3 rounded-lg">
@@ -45,7 +54,7 @@ export default function YeniIlanPage() {
             type="text"
             required
             maxLength={100}
-            className="w-full px-4 py-2.5 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+            className="w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-white/70 text-sm focus:outline-none focus:border-stone-700"
             placeholder="Ürün başlığı"
           />
         </div>
@@ -62,7 +71,7 @@ export default function YeniIlanPage() {
               required
               min="0"
               step="0.01"
-              className="w-full px-4 py-2.5 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+              className="w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-white/70 text-sm focus:outline-none focus:border-stone-700"
               placeholder="0"
             />
           </div>
@@ -82,7 +91,7 @@ export default function YeniIlanPage() {
             id="konum"
             name="konum"
             type="text"
-            className="w-full px-4 py-2.5 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+            className="w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-white/70 text-sm focus:outline-none focus:border-stone-700"
             placeholder="İstanbul, Kadıköy..."
           />
         </div>
@@ -96,7 +105,7 @@ export default function YeniIlanPage() {
               id="olculer"
               name="olculer"
               type="text"
-              className="w-full px-4 py-2.5 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+              className="w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-white/70 text-sm focus:outline-none focus:border-stone-700"
               placeholder="18 cm + 2 cm uzatma"
             />
           </div>
@@ -123,7 +132,7 @@ export default function YeniIlanPage() {
             name="aciklama"
             required
             rows={5}
-            className="w-full px-4 py-2.5 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 resize-none"
+            className="w-full px-4 py-2.5 border border-stone-300 rounded-lg bg-white/70 text-sm focus:outline-none focus:border-stone-700 resize-none"
             placeholder="Ürün hakkında detaylı bilgi..."
           />
         </div>
@@ -138,13 +147,14 @@ export default function YeniIlanPage() {
           <button
             type="submit"
             disabled={pending}
-            className="flex-1 bg-amber-600 hover:bg-amber-700 disabled:opacity-60 text-white font-medium py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2"
+            className="flex-1 bg-stone-900 hover:bg-stone-700 disabled:opacity-60 text-white font-medium py-2.5 rounded-full transition-colors flex items-center justify-center gap-2"
           >
             {pending && <Loader2 className="w-4 h-4 animate-spin" />}
             {pending ? 'Kaydediliyor...' : 'İlanı Yayınla'}
           </button>
         </div>
       </form>
+    </div>
     </div>
   )
 }

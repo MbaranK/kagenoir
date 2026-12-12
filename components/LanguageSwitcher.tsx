@@ -1,9 +1,13 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/components/LanguageProvider'
 
 export default function LanguageSwitcher() {
   const { language, setLanguage } = useLanguage()
+  const pathname = usePathname()
+
+  if (pathname === '/shop') return null
 
   return (
     <div className="language-switcher" aria-label="Language selector">

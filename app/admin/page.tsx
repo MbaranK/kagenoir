@@ -11,19 +11,26 @@ export default async function AdminSayfa() {
   const ilanlar = await prisma.ilan.findMany({ orderBy: { createdAt: 'desc' } })
 
   return (
-    <div className="max-w-3xl mx-auto px-3 py-6">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-xl font-bold text-stone-900">İlanlarım</h1>
-          <p className="text-xs text-stone-500 mt-0.5">{ilanlar.length} ilan</p>
-        </div>
+    <div className="min-h-screen bg-[#f7f5ef] px-3 py-6 sm:px-6">
+      <div className="mx-auto max-w-5xl">
+      <div className="mb-7 flex items-center justify-between">
+        <Link href="/" className="font-[var(--font-playfair)] text-xl font-semibold tracking-[0.06em] text-stone-900 sm:text-2xl">
+          Kagenoir
+        </Link>
         <Link
           href="/admin/yeni"
-          className="flex items-center gap-1.5 bg-amber-600 hover:bg-amber-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition-colors"
+          className="flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-stone-700"
         >
           <PlusCircle className="w-4 h-4" />
-          <span>Yeni İlan</span>
+          <span>Yeni Ürün</span>
         </Link>
+      </div>
+      <div className="mb-6 flex items-end justify-between border-b border-stone-300 pb-5">
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.32em] text-stone-500">Kagenoir Koleksiyonu</p>
+          <h1 className="mt-2 font-[var(--font-playfair)] text-3xl font-normal text-stone-900 sm:text-4xl">Ürün Yönetimi</h1>
+        </div>
+        <p className="text-xs text-stone-500">{ilanlar.length} ürün</p>
       </div>
 
       {ilanlar.length === 0 ? (
@@ -86,6 +93,7 @@ export default async function AdminSayfa() {
           })}
         </div>
       )}
+    </div>
     </div>
   )
 }
