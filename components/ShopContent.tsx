@@ -91,7 +91,7 @@ export default function ShopContent({ initialIlanlar }: { initialIlanlar: ShopIt
               <User className="h-5 w-5" />
               <span>{isTurkish ? 'Giriş yap' : 'Sign in'}</span>
             </Link>
-            <Link href="/giris" className="hidden border-l border-stone-300 pl-3 text-xs font-medium text-stone-700 sm:block">
+            <Link href="/uye-ol" className="hidden border-l border-stone-300 pl-3 text-xs font-medium text-stone-700 sm:block">
               {isTurkish ? 'Üye ol' : 'Join'}
             </Link>
             <button type="button" aria-label={isTurkish ? 'Sepet' : 'Shopping bag'} className="relative p-2">
